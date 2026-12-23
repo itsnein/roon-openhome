@@ -1,0 +1,6 @@
+# systemd drop-in for RoonServer (installed to /etc/systemd/system/<service>.d/roon-openhome.conf)
+[Service]
+Environment="ROON_OPENHOME_DIR=__INSTALL_DIR__"
+Environment="ROON_OPENHOME_CONFIG=__CONFIG_PATH__"
+Environment="DOTNET_STARTUP_HOOKS=__INSTALL_DIR__/RoonOpenHome.Hook.dll"
+ExecStartPre=__DOTNET_BIN__ __INSTALL_DIR__/RoonOpenHome.Patcher.dll ensure __ROON_APPLIANCE_DIR__ --runtime-dir __INSTALL_DIR__

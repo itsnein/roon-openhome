@@ -1,0 +1,22 @@
+# Build artifacts & local caches
+bin/
+obj/
+dist/
+out/
+artifacts/
+.local/
+
+# IDE & OS files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Never commit proprietary Roon binaries or local overrides
+RoonServer/
+Appliance/
+*.orig
+config/config.local.json

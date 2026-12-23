@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RoonOpenHome.Runtime</AssemblyName>
+    <RootNamespace>RoonOpenHome</RootNamespace>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <!-- Path to RoonServer/Appliance containing Roon.Broker.Core.dll, ohNet.net.dll, etc. -->
+    <RoonApplianceDir Condition="'$(RoonApplianceDir)' == '' and '$(ROON_APPLIANCE_DIR)' != ''">$(ROON_APPLIANCE_DIR)</RoonApplianceDir>
+    <RoonApplianceDir Condition="'$(RoonApplianceDir)' == ''">$(HOME)/RoonServer/Appliance</RoonApplianceDir>
+    <RoonApplianceDir Condition="!Exists('$(RoonApplianceDir)/Roon.Broker.Core.dll')">/opt/RoonServer/Appliance</RoonApplianceDir>
+  </PropertyGroup>
+
+  <Target Name="VerifyRoonApplianceDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RoonApplianceDir)/Roon.Broker.Core.dll')"
+           Text="Roon.Broker.Core.dll not found in '$(RoonApplianceDir)'. Pass -p:RoonApplianceDir=/path/to/RoonServer/Appliance or set ROON_APPLIANCE_DIR." />
+  </Target>
+
+  <!-- Compile-time references only; never copy proprietary Roon binaries into output -->
+  <ItemGroup>
+    <Reference Include="Base">
+      <HintPath>$(RoonApplianceDir)/Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Primitives" Condition="Exists('$(RoonApplianceDir)/Roon.Primitives.dll')">
+      <HintPath>$(RoonApplianceDir)/Roon.Primitives.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Threading" Condition="Exists('$(RoonApplianceDir)/Roon.Threading.dll')">
+      <HintPath>$(RoonApplianceDir)/Roon.Threading.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Core.OrderedCache" Condition="Exists('$(RoonApplianceDir)/Roon.Core.OrderedCache.dll')">
+      <HintPath>$(RoonApplianceDir)/Roon.Core.OrderedCache.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ohNet.net">
+      <HintPath>$(RoonApplianceDir)/ohNet.net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RoonBase">
+      <HintPath>$(RoonApplianceDir)/RoonBase.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Audio">
+      <HintPath>$(RoonApplianceDir)/Roon.Audio.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Broker.Api">
+      <HintPath>$(RoonApplianceDir)/Roon.Broker.Api.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Broker.Concurrency">
+      <HintPath>$(RoonApplianceDir)/Roon.Broker.Concurrency.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Broker.Core.Common" Condition="Exists('$(RoonApplianceDir)/Roon.Broker.Core.Common.dll')">
+      <HintPath>$(RoonApplianceDir)/Roon.Broker.Core.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Broker.Core">
+      <HintPath>$(RoonApplianceDir)/Roon.Broker.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Roon.Storage.Core">
+      <HintPath>$(RoonApplianceDir)/Roon.Storage.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
